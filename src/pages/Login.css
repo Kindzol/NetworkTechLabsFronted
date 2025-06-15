@@ -1,3 +1,6 @@
+@import url("https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&display=swap");
+
 :root {
   --primary-color: #2e5939;
   --secondary-color: #4f9b63;
@@ -114,28 +117,27 @@ body {
   margin: 0 auto;
 }
 
-/* Sekcja formularza */
 .form-section {
   flex: 1;
-  padding: 60px;
+  padding: 40px; /* Zmniejszone z 60px */
   display: flex;
   flex-direction: column;
   justify-content: center;
 }
 
 .auth-form {
-  margin-top: 30px;
+  margin-top: 10px; /* Zmniejszone z 20px */
   width: 100%;
 }
 
 .input-group {
-  margin-bottom: 22px;
+  margin-bottom: 6px; /* Zmniejszone z 10px */
   width: 100%;
 }
 
 .input-group label {
   display: block;
-  margin-bottom: 8px;
+  margin-bottom: 4px; /* Zmniejszone z 8px */
   color: var(--text-color);
   font-weight: 500;
   font-size: 14px;
@@ -193,13 +195,13 @@ body {
   z-index: 2; /* Upewnij się, że ikona jest nad inputem */
 }
 
-/* Remember Me i Forgot Password */
 .remember-forgot {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-bottom: 25px;
+  margin-bottom: 6px; /* Zmniejszone z 18px */
   font-size: 14px;
+  margin-top: -4px; /* Dodane aby przyciągnąć do góry */
 }
 
 .remember-me {
@@ -239,8 +241,6 @@ body {
   text-decoration: underline;
 }
 
-/* Przycisk logowania */
-/* **Bardziej specyficzne style dla Button** */
 .auth-form .MuiButton-containedPrimary {
   background-color: var(--primary-color) !important;
   color: var(--white) !important;
@@ -249,11 +249,11 @@ body {
   font-size: 16px !important;
   font-weight: 500 !important;
   text-transform: uppercase !important;
-  font-family:
-    "Montserrat", sans-serif !important; /* **Czcionka dla przycisku** */
-  margin-top: 10px;
+  font-family: "Montserrat", sans-serif !important;
+  margin-top: 4px;
   transition: all 0.3s ease;
-  box-shadow: none !important; /* Usuwamy domyślny cień Material-UI dla przycisku */
+  margin-bottom: 0;
+  box-shadow: none !important;
 }
 
 .auth-form .MuiButton-containedPrimary:hover {
@@ -270,7 +270,7 @@ body {
 /* Stopka */
 .auth-footer {
   text-align: center;
-  margin-top: 25px;
+  margin-top: 6px; /* Zmniejszone z 10px */
   font-size: 14px;
   color: var(--text-light);
 }
@@ -313,9 +313,9 @@ body {
 
 /* Responsywność */
 @media (max-width: 768px) {
-  .login-content {
-    flex-direction: column;
-    min-height: auto;
+  .logo-section,
+  .form-section {
+    padding: 30px 20px; /* Zmniejszone paddingi */
   }
 
   .logo-section,

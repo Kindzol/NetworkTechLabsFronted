@@ -65,7 +65,7 @@ function Login() {
           <div className="logo-content">
             <FontAwesomeIcon icon={faLeaf} className="logo-icon" />
             <h1>BotaniCare</h1>
-            <p className="tagline">
+            <p className="tagline" style={{ color: "#b2d8b2" }}>
               Welcome back to your plant-based healthcare platform
             </p>
           </div>

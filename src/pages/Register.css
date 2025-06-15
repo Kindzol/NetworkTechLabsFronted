@@ -1,131 +1,244 @@
-@import url("https://fonts.googleapis.com/css2?family=Quicksand:wght@500&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&display=swap");
+
+:root {
+  --primary-color: #2e5939;
+  --secondary-color: #4f9b63;
+  --accent-color: #b2d8b2;
+  --light-color: #f8fbf8;
+  --dark-color: #1b3522;
+  --text-color: #333333;
+  --text-light: #777777;
+  --white: #ffffff;
+  --border-radius: 12px;
+  --box-shadow: 0 15px 40px rgba(0, 0, 0, 0.08);
+}
 
 * {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
-  font-family: "Quicksand", sans-serif;
+  font-family: "Montserrat", sans-serif;
 }
 
 body,
 html {
   height: 100%;
-  background: linear-gradient(to bottom right, #e6f0e6, #e6f0e6);
 }
 
 .background {
   min-height: 100vh;
-  display: grid;
-  place-items: center;
-  background-image: url("https://www.transparenttextures.com/patterns/pink-floral.png");
-  background-size: cover;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: #e6f0e6;
 }
 
 .register-container {
-  background: #e6f0e6;
-  padding: 3rem 2.5rem;
-  border-radius: 20px;
-  box-shadow: 0 8px 30px rgba(255, 182, 193, 0.4);
+  background-color: var(--white);
+  border-radius: var(--border-radius);
+  box-shadow: var(--box-shadow);
+  width: 950px;
+  max-width: 95%;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  min-height: 600px;
+}
+
+.register-container::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
   width: 100%;
-  max-width: 420px;
+  height: 6px;
+  background: linear-gradient(
+    90deg,
+    var(--primary-color),
+    var(--secondary-color)
+  );
+  border-radius: var(--border-radius) var(--border-radius) 0 0;
+}
+
+.logo-section {
+  flex: 1;
+  background: linear-gradient(
+    135deg,
+    var(--primary-color),
+    var(--secondary-color)
+  );
+  padding: 60px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  color: var(--white);
   text-align: center;
+}
+
+.logo-icon {
+  font-size: 54px;
+  color: var(--white);
+  margin-bottom: 15px;
   transition: transform 0.3s ease;
 }
 
-.register-container:hover {
-  transform: scale(1.01);
+.logo-section:hover .logo-icon {
+  transform: scale(1.1) rotate(-5deg);
 }
 
-.flower-icon {
-  width: 60px;
-  height: 60px;
-  background: #e6f0e6;
-  color: white;
-  border-radius: 50%;
-  display: grid;
-  place-items: center;
-  margin: 0 auto 1.2rem;
-  font-size: 2rem;
-  box-shadow: 0 0 10px rgba(255, 182, 193, 0.3);
-}
-
-h1 {
-  color: #ff69b4;
-  margin-bottom: 0.5rem;
-  font-size: 2rem;
-  font-weight: bold;
-}
-
-.subtitle {
-  color: #a67c94;
-  margin-bottom: 2rem;
-  font-size: 1rem;
-  font-style: italic;
-}
-
-/* --- Form Elements --- */
-.input-group {
-  margin-bottom: 1.3rem;
-  text-align: left;
-}
-
-label {
-  display: block;
-  margin-bottom: 0.4rem;
-  color: #c06c84;
+.logo-section h1 {
+  font-size: 28px;
   font-weight: 600;
-  font-size: 0.9rem;
+  font-family: "Playfair Display", serif;
+  letter-spacing: 0.5px;
+  margin-bottom: 15px;
+}
+
+.tagline {
+  color: var(--light-color);
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 1.6;
+  letter-spacing: 0.3px;
+  max-width: 80%;
+  margin: 0 auto;
+}
+
+.form-section {
+  flex: 1;
+  padding: 60px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.auth-form {
+  margin-top: 20px;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 16px; /* Ujednolicony odstęp między wszystkimi polami */
+}
+
+.button-container {
+  margin-top: 10px; /* Zmniejsza odstęp nad przyciskiem */
+}
+
+.btn {
+  width: 100%;
+  padding: 12px; /* Zmniejsza wysokość przycisku */
+  background-color: var(--primary-color);
+  color: var(--white);
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: 600;
+  text-transform: uppercase;
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+
+.input-group {
+  margin-bottom: 0;
+  width: 100%;
+}
+
+.input-group label {
+  display: block;
+  margin-bottom: 6px; /* Nieco mniejszy odstęp pod labelką */
+  color: var(--text-color);
+  font-weight: 500;
+  font-size: 14px;
+  letter-spacing: 0.3px;
+}
+
+.input-wrapper {
+  position: relative;
+  width: 100%;
 }
 
 input {
   width: 100%;
-  padding: 12px 15px;
-  border: 1px solid #ffdee9;
-  border-radius: 10px;
-  font-size: 1rem;
-  background: #fff0f5;
-  transition: 0.3s;
+  padding: 14px 18px;
+  padding-right: 40px;
+  border: 1px solid #cdd5cc;
+  border-radius: 8px;
+  font-size: 15px;
+  background: #f9f9f9;
+  transition: all 0.3s;
 }
 
 input:focus {
   outline: none;
-  border-color: #ff69b4;
-  box-shadow: 0 0 5px rgba(255, 105, 180, 0.2);
+  border-color: var(--secondary-color);
+  box-shadow: 0 0 0 3px rgba(79, 155, 99, 0.15);
+  background-color: var(--white);
 }
 
-/* --- Button --- */
+.input-icon {
+  position: absolute;
+  right: 15px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--secondary-color);
+  font-size: 16px;
+  pointer-events: none;
+}
+
 .btn {
   width: 100%;
   padding: 14px;
-  background: #ff69b4;
-  color: white;
+  background-color: var(--primary-color);
+  color: var(--white);
   border: none;
-  border-radius: 10px;
-  font-weight: bold;
-  font-size: 1rem;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: 600;
+  text-transform: uppercase;
+  margin-top: 10px;
+  transition: all 0.3s ease;
   cursor: pointer;
-  transition: 0.3s;
-  margin-top: 0.5rem;
-  box-shadow: 0 4px 10px rgba(255, 105, 180, 0.2);
 }
 
 .btn:hover {
-  background: #ff1493;
+  background-color: var(--secondary-color);
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(46, 89, 57, 0.2);
 }
 
-/* --- Footer --- */
-.footer {
-  margin-top: 2rem;
-  color: #d8a7b1;
-  font-size: 0.85rem;
-  font-style: italic;
+.auth-footer {
+  text-align: center;
+  margin-top: 25px;
+  font-size: 14px;
+  color: var(--text-light);
 }
 
-.footer a {
-  color: #ff66b2;
+.auth-footer a {
+  color: var(--secondary-color);
   text-decoration: none;
+  font-weight: 500;
+  margin-left: 4px;
 }
 
-.footer a:hover {
+.auth-footer a:hover {
+  color: var(--primary-color);
   text-decoration: underline;
+}
+
+@media (max-width: 768px) {
+  .register-container {
+    flex-direction: column;
+    min-height: auto;
+  }
+
+  .logo-section,
+  .form-section {
+    padding: 40px 30px;
+  }
+
+  .logo-section {
+    padding-bottom: 30px;
+  }
 }
