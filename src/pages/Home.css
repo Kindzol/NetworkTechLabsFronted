@@ -260,10 +260,11 @@ body {
 }
 
 /* Footer */
+/* Footer - wycentrowana wersja */
 .footer {
   background-color: var(--dark-color);
   color: var(--white);
-  padding: 50px 0 20px;
+  padding: 60px 0 20px;
   margin-top: auto;
 }
 
@@ -272,92 +273,233 @@ body {
   margin: 0 auto;
   padding: 0 20px;
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: 1fr 2fr 1fr;
   gap: 40px;
+  align-items: start;
 }
 
-.footer-logo {
-  margin-bottom: 20px;
+/* Lewa sekcja - Social Media */
+.footer-section {
+  text-align: center;
 }
 
-.footer-logo i {
-  font-size: 28px;
-  margin-right: 10px;
-}
-
-.footer-logo h2 {
-  font-family: "Playfair Display", serif;
-  display: inline;
-  font-size: 24px;
-}
-
-.footer-about p {
-  color: var(--accent-color);
-  margin-bottom: 20px;
-  font-size: 14px;
+.footer-section h4 {
+  font-size: 18px;
+  margin-bottom: 25px;
+  color: var(--white);
+  font-weight: 600;
 }
 
 .social-links {
   display: flex;
-  gap: 15px;
+  gap: 12px;
+  justify-content: center;
 }
 
 .social-links a {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background-color: rgba(255, 255, 255, 0.1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
   color: var(--white);
   font-size: 18px;
-  transition: color 0.3s;
+  transition: all 0.3s;
+  border: 1px solid rgba(255, 255, 255, 0.2);
 }
 
 .social-links a:hover {
-  color: var(--accent-color);
+  background-color: var(--white);
+  color: var(--dark-color);
+  transform: translateY(-3px);
+  border-color: var(--white);
 }
 
-.footer-links h4 {
-  font-size: 18px;
-  margin-bottom: 20px;
-  position: relative;
-  padding-bottom: 10px;
+/* Środkowa sekcja - BotaniCare */
+.footer-center {
+  text-align: center;
 }
 
-.footer-links h4::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  bottom: 0;
-  width: 40px;
-  height: 2px;
-  background-color: var(--accent-color);
-}
-
-.footer-links ul {
-  list-style: none;
-}
-
-.footer-links li {
-  margin-bottom: 10px;
+.footer-logo {
   display: flex;
   align-items: center;
-  gap: 8px;
+  justify-content: center;
+  gap: 12px;
+  margin-bottom: 20px;
 }
 
-.footer-links a {
-  color: var(--accent-color);
-  text-decoration: none;
-  font-size: 14px;
-  transition: color 0.3s;
-}
-
-.footer-links a:hover {
+.footer-logo i {
+  font-size: 32px;
   color: var(--white);
 }
 
+.footer-logo h2 {
+  font-family: "Playfair Display", serif;
+  font-size: 28px;
+  font-weight: 600;
+  color: var(--white);
+}
+
+.footer-center p {
+  color: var(--white);
+  font-size: 15px;
+  line-height: 1.8;
+  max-width: 400px;
+  margin: 0 auto;
+  opacity: 0.9;
+}
+
+/* Prawa sekcja - Contact */
+.contact-info {
+  list-style: none;
+  text-align: left;
+}
+
+.contact-info li {
+  margin-bottom: 15px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--white);
+  font-size: 14px;
+  justify-content: center;
+}
+
+.contact-info i {
+  font-size: 16px;
+  width: 20px;
+  text-align: center;
+  color: var(--white);
+}
+
+/* Footer bottom */
 .footer-bottom {
   text-align: center;
-  padding-top: 30px;
-  margin-top: 30px;
+  padding-top: 40px;
+  margin-top: 40px;
   border-top: 1px solid rgba(255, 255, 255, 0.1);
-  font-size: 12px;
-  color: var(--accent-color);
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+/* Responsywność */
+@media (max-width: 992px) {
+  .footer-content {
+    grid-template-columns: 1fr;
+    gap: 50px;
+  }
+  
+  .footer-section.social {
+    order: 2;
+  }
+  
+  .footer-center {
+    order: 1;
+  }
+  
+  .footer-section.contact {
+    order: 3;
+  }
+  
+  .contact-info li {
+    display: block;
+    margin-bottom: 10px;
+  }
+  
+  .contact-info li:not(:last-child)::after {
+    display: none;
+  }
+  
+  .contact-info i {
+    display: inline;
+    margin-right: 8px;
+    width: 16px;
+    text-align: center;
+  }
+}
+
+@media (max-width: 768px) {
+  .footer {
+    padding: 40px 0 20px;
+  }
+  
+  .footer-logo h2 {
+    font-size: 24px;
+  }
+  
+  .footer-center p {
+    font-size: 14px;
+  }
+}
+
+/* Responsywność */
+@media (max-width: 992px) {
+  .footer-content {
+    grid-template-columns: 1fr;
+    gap: 50px;
+  }
+  
+  .footer-section.social {
+    order: 2;
+  }
+  
+  .footer-center {
+    order: 1;
+  }
+  
+  .footer-section.contact {
+    order: 3;
+  }
+  
+  .contact-info li {
+    justify-content: center;
+  }
+}
+
+@media (max-width: 768px) {
+  .footer {
+    padding: 40px 0 20px;
+  }
+  
+  .footer-logo h2 {
+    font-size: 24px;
+  }
+  
+  .footer-center p {
+    font-size: 14px;
+  }
+}
+
+/* Responsywność dla stopki */
+@media (max-width: 992px) {
+  .footer-content {
+    grid-template-columns: 1fr;
+    gap: 40px;
+    text-align: center;
+  }
+  
+  .footer-about {
+    max-width: 100%;
+  }
+  
+  .footer-logo {
+    justify-content: center;
+  }
+  
+  .footer-section h4::after {
+    left: 50%;
+    transform: translateX(-50%);
+  }
+  
+  .social-links {
+    justify-content: center;
+  }
+  
+  .contact-info li {
+    justify-content: center;
+  }
 }
 
 
@@ -427,5 +569,155 @@ main {
 
   .hero h2 {
     font-size: 32px;
+  }
+}
+
+/* User Actions - koszyk i konto */
+.user-actions {
+  display: flex;
+  align-items: center;
+  gap: 25px;
+}
+
+/* Koszyk */
+.cart-icon {
+  position: relative;
+  cursor: pointer;
+  color: var(--white);
+  font-size: 20px;
+  transition: transform 0.3s;
+}
+
+.cart-icon:hover {
+  transform: scale(1.1);
+}
+
+.cart-badge {
+  position: absolute;
+  top: -8px;
+  right: -8px;
+  background-color: var(--accent-color);
+  color: var(--dark-color);
+  border-radius: 50%;
+  width: 20px;
+  height: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+/* Account Dropdown */
+.account-dropdown {
+  position: relative;
+}
+
+.account-trigger {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--white);
+  cursor: pointer;
+  user-select: none;
+  padding: 8px 12px;
+  border-radius: 8px;
+  transition: background-color 0.3s;
+}
+
+.account-trigger:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+.account-trigger i {
+  font-size: 20px;
+}
+
+.account-trigger span {
+  font-weight: 500;
+}
+
+.dropdown-arrow {
+  font-size: 12px;
+  transition: transform 0.3s;
+}
+
+/* Dropdown Menu */
+.dropdown-menu {
+  position: absolute;
+  top: calc(100% + 10px);
+  right: 0;
+  background-color: var(--white);
+  border-radius: var(--border-radius);
+  box-shadow: var(--box-shadow);
+  min-width: 200px;
+  z-index: 1000;
+  overflow: hidden;
+  animation: dropdownSlide 0.3s ease;
+}
+
+@keyframes dropdownSlide {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.dropdown-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 20px;
+  color: var(--text-color);
+  text-decoration: none;
+  transition: background-color 0.3s;
+  font-size: 14px;
+}
+
+.dropdown-item:hover {
+  background-color: var(--light-color);
+}
+
+.dropdown-item i {
+  font-size: 16px;
+  color: var(--primary-color);
+  width: 20px;
+  text-align: center;
+}
+
+.dropdown-divider {
+  height: 1px;
+  background-color: var(--light-color);
+  margin: 5px 0;
+}
+
+.logout-item {
+  color: var(--text-color);
+}
+
+.logout-item:hover {
+  background-color: #fee;
+}
+
+.logout-item i {
+  color: #dc3545;
+}
+
+/* Responsywność */
+@media (max-width: 768px) {
+  .user-actions {
+    gap: 15px;
+  }
+  
+  .account-trigger span {
+    display: none;
+  }
+  
+  .dropdown-menu {
+    right: -20px;
   }
 }
