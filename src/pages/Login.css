@@ -1,0 +1,335 @@
+:root {
+  --primary-color: #2e5939;
+  --secondary-color: #4f9b63;
+  --accent-color: #b2d8b2;
+  --light-color: #f8fbf8;
+  --dark-color: #1b3522;
+  --text-color: #333333;
+  --text-light: #777777;
+  --white: #ffffff;
+  --border-radius: 12px;
+  --box-shadow: 0 15px 40px rgba(0, 0, 0, 0.08);
+}
+
+/* Globalne resetowanie i podstawowe style */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%; /* Upewnia się, że body i html zajmują całą wysokość */
+  /* overflow: hidden; */ /* Usunięto: Pozwalamy na przewijanie, jeśli zawartość przekracza, ale staramy się unikać */
+}
+
+body {
+  font-family: "Montserrat", sans-serif; /* Domyślna czcionka dla body */
+  background-color: #e6f0e6; /* **Lekko zielone tło zamiast różowego** */
+  color: var(--text-color);
+  line-height: 1.6;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+}
+
+/* Kontener logowania */
+.login-container {
+  background-color: var(--white);
+  border-radius: var(--border-radius);
+  box-shadow: var(--box-shadow);
+  width: 950px; /* **Zwiększona szerokość okna** */
+  max-width: 95%; /* **Zwiększona maksymalna szerokość** */
+  margin: 0; /* Usuwamy marginesy, bo body już centruje */
+  position: relative;
+  overflow: hidden;
+}
+
+.login-container::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 6px;
+  background: linear-gradient(
+    90deg,
+    var(--primary-color),
+    var(--secondary-color)
+  );
+  border-radius: var(--border-radius) var(--border-radius) 0 0;
+}
+
+.login-content {
+  display: flex;
+  min-height: 600px;
+}
+
+/* Sekcja z logo */
+.logo-section {
+  flex: 1;
+  background: linear-gradient(
+    135deg,
+    var(--primary-color),
+    var(--secondary-color)
+  );
+  padding: 60px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  color: var(--white);
+  text-align: center;
+}
+
+/* Dodano bardziej specyficzny selektor dla SVG, aby pasował do FontAwesomeIcon */
+.logo-section .logo-icon {
+  font-size: 54px;
+  color: var(--white);
+  margin-bottom: 15px;
+  transition: transform 0.3s ease;
+}
+
+.logo-section:hover .logo-icon {
+  transform: scale(1.1) rotate(-5deg);
+}
+
+.logo-section h1 {
+  color: var(--white);
+  font-size: 28px;
+  font-weight: 600;
+  font-family: "Playfair Display", serif; /* **Czcionka dla "BotaniCare"** */
+  letter-spacing: 0.5px;
+  margin-bottom: 5px;
+}
+
+.tagline {
+  color: var(--accent-color);
+  font-size: 15px;
+  font-weight: 400;
+  letter-spacing: 0.3px;
+  max-width: 80%;
+  margin: 0 auto;
+}
+
+/* Sekcja formularza */
+.form-section {
+  flex: 1;
+  padding: 60px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.auth-form {
+  margin-top: 30px;
+  width: 100%;
+}
+
+.input-group {
+  margin-bottom: 22px;
+  width: 100%;
+}
+
+.input-group label {
+  display: block;
+  margin-bottom: 8px;
+  color: var(--text-color);
+  font-weight: 500;
+  font-size: 14px;
+  letter-spacing: 0.3px;
+}
+
+.input-wrapper {
+  position: relative;
+  width: 100%;
+}
+
+/* **Bardziej specyficzne style dla TextField (pól wprowadzania)** */
+/* Zastępujemy style Material-UI */
+.MuiTextField-root .MuiInputBase-root {
+  border-radius: 8px !important;
+  background-color: #f9f9f9 !important;
+  color: var(--text-color) !important;
+  font-family:
+    "Montserrat", sans-serif !important; /* **Czcionka dla pól tekstowych** */
+}
+
+.MuiTextField-root .MuiInputBase-input {
+  padding: 14px 18px !important;
+  padding-right: 45px !important; /* Miejsce na ikonę */
+  font-size: 15px !important;
+}
+
+/* Usuwamy domyślne obramowanie Material-UI i dodajemy własne */
+.MuiOutlinedInput-notchedOutline {
+  border: none !important; /* Usunięcie domyślnego obramowania Material-UI */
+}
+
+/* Dodajemy własne obramowanie do root elementu inputa Material-UI */
+.MuiTextField-root .MuiInputBase-root {
+  border: 1px solid #e0e0e0 !important; /* Twoje własne obramowanie */
+  transition: all 0.3s !important;
+}
+
+.MuiTextField-root .MuiInputBase-root.Mui-focused {
+  border-color: var(--secondary-color) !important;
+  outline: none !important;
+  box-shadow: 0 0 0 3px rgba(79, 155, 99, 0.15) !important;
+  background-color: var(--white) !important;
+}
+
+/* Styl dla ikony w polu input */
+.input-icon {
+  position: absolute;
+  right: 15px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--secondary-color);
+  font-size: 16px;
+  pointer-events: none;
+  z-index: 2; /* Upewnij się, że ikona jest nad inputem */
+}
+
+/* Remember Me i Forgot Password */
+.remember-forgot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 25px;
+  font-size: 14px;
+}
+
+.remember-me {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  line-height: 2.1;
+}
+
+.remember-me label {
+  /* **Poprawka wyrównania z checkboxem** */
+  margin-left: 8px;
+  cursor: pointer;
+  color: var(--text-color);
+  font-weight: 400;
+  padding-top: 1px; /* Drobna korekta, jeśli potrzebna do idealnego wyrównania */
+}
+
+/* **Bardziej specyficzne style dla Checkbox** */
+.remember-me .MuiCheckbox-root {
+  color: var(--primary-color) !important;
+  padding: 4px; /* Zmniejsza domyślny padding Checkboxa */
+}
+
+.remember-me .MuiCheckbox-root.Mui-checked {
+  color: var(--secondary-color) !important;
+}
+
+.forgot-password a {
+  color: var(--secondary-color);
+  text-decoration: none;
+  transition: color 0.3s;
+}
+
+.forgot-password a:hover {
+  color: var(--primary-color);
+  text-decoration: underline;
+}
+
+/* Przycisk logowania */
+/* **Bardziej specyficzne style dla Button** */
+.auth-form .MuiButton-containedPrimary {
+  background-color: var(--primary-color) !important;
+  color: var(--white) !important;
+  padding: 14px !important;
+  border-radius: 8px !important;
+  font-size: 16px !important;
+  font-weight: 500 !important;
+  text-transform: uppercase !important;
+  font-family:
+    "Montserrat", sans-serif !important; /* **Czcionka dla przycisku** */
+  margin-top: 10px;
+  transition: all 0.3s ease;
+  box-shadow: none !important; /* Usuwamy domyślny cień Material-UI dla przycisku */
+}
+
+.auth-form .MuiButton-containedPrimary:hover {
+  background-color: var(--secondary-color) !important;
+  transform: translateY(-2px) !important;
+  box-shadow: 0 5px 15px rgba(46, 89, 57, 0.2) !important;
+}
+
+.auth-form .MuiButton-containedPrimary.Mui-disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+/* Stopka */
+.auth-footer {
+  text-align: center;
+  margin-top: 25px;
+  font-size: 14px;
+  color: var(--text-light);
+}
+
+.auth-footer a {
+  color: var(--secondary-color);
+  text-decoration: none;
+  font-weight: 500;
+  transition: all 0.3s;
+}
+
+.auth-footer a:hover {
+  color: var(--primary-color);
+  text-decoration: underline;
+}
+
+/* Komunikat o błędzie */
+.error-message {
+  color: #d32f2f;
+  margin-top: 15px;
+  font-size: 14px;
+  text-align: center;
+  background-color: #ffebee;
+  border: 1px solid #ef9a9a;
+  padding: 10px;
+  border-radius: 8px;
+  animation: fadeIn 0.5s ease-out;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Responsywność */
+@media (max-width: 768px) {
+  .login-content {
+    flex-direction: column;
+    min-height: auto;
+  }
+
+  .logo-section,
+  .form-section {
+    padding: 40px 30px;
+  }
+
+  .logo-section {
+    padding-bottom: 30px;
+  }
+
+  .login-container {
+    width: 100%;
+    max-width: 520px;
+    margin: 20px auto;
+  }
+}
