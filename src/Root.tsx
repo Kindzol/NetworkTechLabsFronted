@@ -3,17 +3,21 @@ import { Routes, Route } from "react-router-dom";
 import Login from "./pages/Login";
 import Register from "./pages/Register";
 import Home from "./pages/Home";
-import ProtectedRoute from "ProtectedRoute";
+import ProtectedRoute from "./ProtectedRoute";
+import Medicines from "./pages/Medicines";
+import Layout from "./layout/Layout";
 
 function Root() {
   return (
     <Routes>
-      {" "}
       <Route path="/" element={<Login />} />
       <Route path="/register" element={<Register />} />
       <Route element={<ProtectedRoute />}>
-        <Route path="/home" element={<Home />} />
-        {/* Other protected routes */}
+        <Route element={<Layout />}> {/* Wrap wszystkich chronionych ścieżek w Layout */}
+          <Route path="/home" element={<Home />} />
+          <Route path="/medicines" element={<Medicines />} />
+          {/* Other protected routes */}
+        </Route>
       </Route>
     </Routes>
   );
