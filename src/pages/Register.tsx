@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import { Link } from "react-router-dom";
-import { FaUser, FaEnvelope, FaLock, FaLeaf } from "react-icons/fa6"; // Updated import
+import { FaUser, FaEnvelope, FaLock, FaLeaf } from "react-icons/fa6";
 import "./Register.css";
 
 function Register() {
@@ -27,9 +27,8 @@ function Register() {
           </div>
           <h1>BotaniCare</h1>
           <p className="tagline" style={{ color: "#b2d8b2" }}>
-            Discover plant-based health solutions that support your body and
-            protect the planet. Together, let's grow a greener, healthier
-            future.
+            Discover plant-based pharmaceutical solutions that care for your body 
+            and respect the planet.
           </p>
         </div>
 
@@ -38,14 +37,14 @@ function Register() {
 
           <form onSubmit={handleSubmit} className="auth-form">
             <div className="input-group">
-              <label htmlFor="name">Full Name</label>
+              <label htmlFor="name">Username</label>
               <div className="input-wrapper">
                 <input
                   type="text"
                   id="name"
                   value={name}
                   onChange={(e) => setName(e.target.value)}
-                  placeholder="Enter your full name"
+                  placeholder="Enter your username"
                   required
                 />
                 <FaUser className="input-icon" />

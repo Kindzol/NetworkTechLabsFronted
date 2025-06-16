@@ -23,13 +23,12 @@
 
 html,
 body {
-  height: 100%; /* Upewnia się, że body i html zajmują całą wysokość */
-  /* overflow: hidden; */ /* Usunięto: Pozwalamy na przewijanie, jeśli zawartość przekracza, ale staramy się unikać */
+  height: 100%;
 }
 
 body {
-  font-family: "Montserrat", sans-serif; /* Domyślna czcionka dla body */
-  background-color: #e6f0e6; /* **Lekko zielone tło zamiast różowego** */
+  font-family: "Montserrat", sans-serif; 
+  background-color: #e6f0e6;
   color: var(--text-color);
   line-height: 1.6;
   display: flex;
@@ -43,9 +42,9 @@ body {
   background-color: var(--white);
   border-radius: var(--border-radius);
   box-shadow: var(--box-shadow);
-  width: 950px; /* **Zwiększona szerokość okna** */
-  max-width: 95%; /* **Zwiększona maksymalna szerokość** */
-  margin: 0; /* Usuwamy marginesy, bo body już centruje */
+  width: 950px;
+  max-width: 95%;
+  margin: 0;
   position: relative;
   overflow: hidden;
 }
@@ -87,7 +86,6 @@ body {
   text-align: center;
 }
 
-/* Dodano bardziej specyficzny selektor dla SVG, aby pasował do FontAwesomeIcon */
 .logo-section .logo-icon {
   font-size: 54px;
   color: var(--white);
@@ -103,7 +101,7 @@ body {
   color: var(--white);
   font-size: 28px;
   font-weight: 600;
-  font-family: "Playfair Display", serif; /* **Czcionka dla "BotaniCare"** */
+  font-family: "Playfair Display", serif;
   letter-spacing: 0.5px;
   margin-bottom: 5px;
 }
@@ -119,25 +117,25 @@ body {
 
 .form-section {
   flex: 1;
-  padding: 40px; /* Zmniejszone z 60px */
+  padding: 40px;
   display: flex;
   flex-direction: column;
   justify-content: center;
 }
 
 .auth-form {
-  margin-top: 10px; /* Zmniejszone z 20px */
+  margin-top: 10px; 
   width: 100%;
 }
 
 .input-group {
-  margin-bottom: 6px; /* Zmniejszone z 10px */
+  margin-bottom: 6px; 
   width: 100%;
 }
 
 .input-group label {
   display: block;
-  margin-bottom: 4px; /* Zmniejszone z 8px */
+  margin-bottom: 4px;
   color: var(--text-color);
   font-weight: 500;
   font-size: 14px;
@@ -149,30 +147,28 @@ body {
   width: 100%;
 }
 
-/* **Bardziej specyficzne style dla TextField (pól wprowadzania)** */
-/* Zastępujemy style Material-UI */
+
 .MuiTextField-root .MuiInputBase-root {
   border-radius: 8px !important;
   background-color: #f9f9f9 !important;
   color: var(--text-color) !important;
   font-family:
-    "Montserrat", sans-serif !important; /* **Czcionka dla pól tekstowych** */
+    "Montserrat", sans-serif !important; 
 }
 
 .MuiTextField-root .MuiInputBase-input {
   padding: 14px 18px !important;
-  padding-right: 45px !important; /* Miejsce na ikonę */
+  padding-right: 45px !important;
   font-size: 15px !important;
 }
 
-/* Usuwamy domyślne obramowanie Material-UI i dodajemy własne */
 .MuiOutlinedInput-notchedOutline {
-  border: none !important; /* Usunięcie domyślnego obramowania Material-UI */
+  border: none !important;
 }
 
-/* Dodajemy własne obramowanie do root elementu inputa Material-UI */
+
 .MuiTextField-root .MuiInputBase-root {
-  border: 1px solid #e0e0e0 !important; /* Twoje własne obramowanie */
+  border: 1px solid #e0e0e0 !important;
   transition: all 0.3s !important;
 }
 
@@ -192,16 +188,16 @@ body {
   color: var(--secondary-color);
   font-size: 16px;
   pointer-events: none;
-  z-index: 2; /* Upewnij się, że ikona jest nad inputem */
+  z-index: 2; 
 }
 
 .remember-forgot {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-bottom: 6px; /* Zmniejszone z 18px */
+  margin-bottom: 6px; 
   font-size: 14px;
-  margin-top: -4px; /* Dodane aby przyciągnąć do góry */
+  margin-top: -4px; 
 }
 
 .remember-me {
@@ -212,18 +208,17 @@ body {
 }
 
 .remember-me label {
-  /* **Poprawka wyrównania z checkboxem** */
   margin-left: 8px;
   cursor: pointer;
   color: var(--text-color);
   font-weight: 400;
-  padding-top: 1px; /* Drobna korekta, jeśli potrzebna do idealnego wyrównania */
+  padding-top: 1px;
 }
 
-/* **Bardziej specyficzne style dla Checkbox** */
+
 .remember-me .MuiCheckbox-root {
   color: var(--primary-color) !important;
-  padding: 4px; /* Zmniejsza domyślny padding Checkboxa */
+  padding: 4px;
 }
 
 .remember-me .MuiCheckbox-root.Mui-checked {
@@ -270,7 +265,7 @@ body {
 /* Stopka */
 .auth-footer {
   text-align: center;
-  margin-top: 6px; /* Zmniejszone z 10px */
+  margin-top: 6px; 
   font-size: 14px;
   color: var(--text-light);
 }
@@ -315,7 +310,7 @@ body {
 @media (max-width: 768px) {
   .logo-section,
   .form-section {
-    padding: 30px 20px; /* Zmniejszone paddingi */
+    padding: 30px 20px;
   }
 
   .logo-section,

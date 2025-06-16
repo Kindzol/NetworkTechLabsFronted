@@ -3,7 +3,7 @@ import { useNavigate, Link } from "react-router-dom";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faLeaf, faLock, faUser } from "@fortawesome/free-solid-svg-icons";
 import { Checkbox, TextField, Button } from "@mui/material";
-import "./Login.css"; // Upewnij się, że importujesz plik CSS
+import "./Login.css";
 
 interface LoginRequest {
   username: string;
@@ -66,7 +66,7 @@ function Login() {
             <FontAwesomeIcon icon={faLeaf} className="logo-icon" />
             <h1>BotaniCare</h1>
             <p className="tagline" style={{ color: "#b2d8b2" }}>
-              Welcome back to your plant-based healthcare platform
+              Welcome back to your plant-based pharmacy platform
             </p>
           </div>
         </div>
@@ -84,7 +84,6 @@ function Login() {
                   value={username}
                   onChange={(e) => setUsername(e.target.value)}
                   required
-                  // Usunięto InputProps.style, teraz style są w CSS
                 />
                 <FontAwesomeIcon icon={faUser} className="input-icon" />
               </div>
@@ -102,7 +101,6 @@ function Login() {
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   required
-                  // Usunięto InputProps.style, teraz style są w CSS
                 />
                 <FontAwesomeIcon icon={faLock} className="input-icon" />
               </div>
@@ -114,7 +112,6 @@ function Login() {
                   id="remember"
                   checked={rememberMe}
                   onChange={(e) => setRememberMe(e.target.checked)}
-                  // Usunięto sx, teraz style są w CSS
                 />
                 <label htmlFor="remember">Remember me</label>
               </div>
@@ -127,8 +124,7 @@ function Login() {
               type="submit"
               variant="contained"
               fullWidth
-              color="primary" // Ważne, aby Material-UI wiedział, że to przycisk primary, co pozwoli nam go ostylować przez `.MuiButton-containedPrimary`
-              // Usunięto sx, teraz style są w CSS
+              color="primary"
               disabled={loading}
             >
               {loading ? "Logging in..." : "LOGIN"}
