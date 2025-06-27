@@ -58,9 +58,18 @@ const Medicines: React.FC = () => {
       sleep: "🌙",
       pain: "🔥",
       detox: "🍃",
-      mood: "😊",
       digestion: "🌿",
-      // Add more mappings as needed
+      antidiabetic: "🩸",        
+      antimalarial: "🦟",     
+      antiinflammatory: "❄️",  
+      antimicrobial: "🧫",  
+      cardiac: "❤️",      
+      painkiller: "💊",
+      brain: "🧠",
+      energy: "⚡",
+      vision: "👁️",
+      bones: "🦴",
+      antiviral: "🦠"
     };
     
     return categoryMap[category.toLowerCase()] || "💊";
@@ -117,7 +126,7 @@ const Medicines: React.FC = () => {
     <div className="medicines-page">
       <div className="medicines-header">
         <h2>Pharmaceutical Medicines</h2>
-        <p>Browse our selection of prescription and OTC medications</p>
+        <p>Discover our carefully curated selection of natural and plant-based remedies</p>
       </div>
 
       <div className="medicines-filters">
@@ -177,7 +186,7 @@ const Medicines: React.FC = () => {
               <div className="medicine-footer">
                 <span className="medicine-price">{formatPrice(medicine.price)}</span>
                 <button className="add-to-cart-btn" onClick={addToCart}>
-                  <i className="fas fa-cart-plus"></i> Add to Cart
+                  <i className="fas fa-cart-plus"></i> Add
                 </button>
               </div>
             </div>
