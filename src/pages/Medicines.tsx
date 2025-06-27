@@ -1,7 +1,9 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import "./Medicines.css";
+import { getAllMedicines } from "../services/MedicineService";
+import { isAuthenticated } from "services/authService";
 
-interface Medicine {
+interface FrontendMedicine {
   id: number;
   name: string;
   description: string;
@@ -15,209 +17,62 @@ const Medicines: React.FC = () => {
   const [priceFilter, setPriceFilter] = useState<string>("all");
   const [categoryFilter, setCategoryFilter] = useState<string>("all");
   const [sortOption, setSortOption] = useState<string>("default");
+  const [medicines, setMedicines] = useState<FrontendMedicine[]>([]);
+  const [loading, setLoading] = useState<boolean>(true);
+  const [error, setError] = useState<string | null>(null);
 
-  const [medicines] = useState<Medicine[]>([
-    {
-    "id": 1,
-    "name": "Echimed",
-    "description": "Immune system support, 50ml",
-    "price": 12.99,
-    "image": "🛡️",
-    "category": "immune"
-  },
-  {
-    "id": 2,
-    "name": "Valmed",
-    "description": "Natural sleep aid, 60 capsules",
-    "price": 15.50,
-    "image": "🌙",
-    "category": "sleep"
-  },
-  {
-    "id": 3,
-    "name": "Turmagin",
-    "description": "Anti-inflammatory, 90 capsules",
-    "price": 18.75,
-    "image": "🔥",
-    "category": "pain"
-  },
-  {
-    "id": 4,
-    "name": "Hepasil",
-    "description": "Liver support, 30ml",
-    "price": 14.25,
-    "image": "🍃",
-    "category": "detox"
-  },
-  {
-    "id": 5,
-    "name": "Moodex",
-    "description": "Mood support, 60 tablets",
-    "price": 16.99,
-    "image": "😊",
-    "category": "mood"
-  },
-  {
-    "id": 6,
-    "name": "Digesol",
-    "description": "Digestive support, 30 capsules",
-    "price": 11.50,
-    "image": "🌿",
-    "category": "digestion"
-  },
-    {
-    "id": 7,
-    "name": "Apap",
-    "description": "Pain relief tablets, 20 tablets",
-    "price": 6.99,
-    "image": "💊",
-    "category": "pain"
-  },
-  {
-    "id": 8,
-    "name": "Dormex",
-    "description": "Sleep aid, 10 softgels",
-    "price": 8.50,
-    "image": "🌙",
-    "category": "sleep"
-  },
-  {
-    "id": 9,
-    "name": "Immunix",
-    "description": "Immune support, 60 capsules",
-    "price": 13.25,
-    "image": "🛡️",
-    "category": "immune"
-  },
-  {
-    "id": 10,
-    "name": "Laxorin",
-    "description": "Gentle laxative, 30 tablets",
-    "price": 7.40,
-    "image": "🍃",
-    "category": "digestion"
-  },
-  {
-    "id": 11,
-    "name": "Detoxin",
-    "description": "Full body cleanse, 100ml",
-    "price": 19.99,
-    "image": "🧼",
-    "category": "detox"
-  },
-  {
-    "id": 12,
-    "name": "Zenvita",
-    "description": "Mood balancing formula, 60 capsules",
-    "price": 17.00,
-    "image": "😊",
-    "category": "mood"
-  },
-  {
-    "id": 13,
-    "name": "Gastrimint",
-    "description": "Stomach relief, 20 capsules",
-    "price": 9.20,
-    "image": "🌿",
-    "category": "digestion"
-  },
-  {
-    "id": 14,
-    "name": "Flexadol",
-    "description": "Joint health support, 90 tablets",
-    "price": 21.50,
-    "image": "🦴",
-    "category": "pain"
-  },
-  {
-    "id": 15,
-    "name": "Relaxon",
-    "description": "Anti-stress drops, 25ml",
-    "price": 12.30,
-    "image": "🧘",
-    "category": "mood"
-  },
-  {
-    "id": 16,
-    "name": "Broncovit",
-    "description": "Cough relief syrup, 100ml",
-    "price": 10.75,
-    "image": "🤧",
-    "category": "immune"
-  },
-  {
-    "id": 17,
-    "name": "Neurogen",
-    "description": "Nerve support complex, 60 capsules",
-    "price": 22.00,
-    "image": "🧠",
-    "category": "mood"
-  },
-  {
-    "id": 18,
-    "name": "Cardiozen",
-    "description": "Heart health formula, 30 tablets",
-    "price": 18.49,
-    "image": "❤️",
-    "category": "detox"
-  },
-  {
-    "id": 19,
-    "name": "Sorexin",
-    "description": "Throat spray, 30ml",
-    "price": 8.99,
-    "image": "🗣️",
-    "category": "immune"
-  },
-  {
-    "id": 20,
-    "name": "Lipidol",
-    "description": "Cholesterol balance, 90 capsules",
-    "price": 20.00,
-    "image": "🩸",
-    "category": "detox"
-  },
-  {
-    "id": 21,
-    "name": "Glucorin",
-    "description": "Blood sugar support, 60 capsules",
-    "price": 19.75,
-    "image": "🍬",
-    "category": "detox"
-  },
-  {
-    "id": 22,
-    "name": "Allerclear",
-    "description": "Allergy relief, 30 tablets",
-    "price": 14.99,
-    "image": "🌸",
-    "category": "immune"
-  },
-  {
-    "id": 23,
-    "name": "Visionix",
-    "description": "Eye health supplement, 60 capsules",
-    "price": 16.20,
-    "image": "👁️",
-    "category": "detox"
-  },
-  {
-    "id": 24,
-    "name": "Calmex",
-    "description": "Anxiety relief, 30 capsules",
-    "price": 15.50,
-    "image": "😌",
-    "category": "mood"
-  },
-  {
-    "id": 25,
-    "name": "Coughnil",
-    "description": "Dry cough relief, 100ml",
-    "price": 11.30,
-    "image": "🌬️",
-    "category": "immune"
+  useEffect(() => {
+    if (!isAuthenticated()) {
+      setError("Please log in to view medicines");
+      setLoading(false);
+      return;
+    }
+
+    const fetchMedicines = async () => {
+      try {
+        const data = await getAllMedicines();
+        
+        const transformedMedicines = data.map(medicine => ({
+          id: medicine.id,
+          name: medicine.name,
+          description: medicine.description || `${medicine.dosageForm}, ${medicine.strength}`,
+          price: medicine.price,
+          image: getMedicineImage(medicine.category),
+          category: medicine.category.toLowerCase()
+        }));
+        
+        setMedicines(transformedMedicines);
+      } catch (err) {
+        setError(err instanceof Error ? err.message : "Failed to load medicines");
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    fetchMedicines();
+  }, []);
+
+  const getMedicineImage = (category: string): string => {
+    const categoryMap: Record<string, string> = {
+      immune: "🛡️",
+      sleep: "🌙",
+      pain: "🔥",
+      detox: "🍃",
+      mood: "😊",
+      digestion: "🌿",
+      // Add more mappings as needed
+    };
+    
+    return categoryMap[category.toLowerCase()] || "💊";
+  };
+
+   if (loading) {
+    return <div>Loading medicines...</div>;
   }
-  ]);
+
+  if (error) {
+    return <div className="error-message">{error}</div>;
+  }
 
   const addToCart = () => {
     setCartItems(cartItems + 1);
