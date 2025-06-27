@@ -1,9 +1,10 @@
 import React, { useState, useEffect } from "react";
+import { useNavigate } from "react-router-dom";
 import "./Medicines.css";
 import { getAllMedicines } from "../services/MedicineService";
 import { isAuthenticated } from "services/authService";
 
-interface FrontendMedicine {
+interface MedicineCard {
   id: number;
   name: string;
   description: string;
@@ -13,11 +14,12 @@ interface FrontendMedicine {
 }
 
 const Medicines: React.FC = () => {
+  const navigate = useNavigate();
   const [cartItems, setCartItems] = useState<number>(0);
   const [priceFilter, setPriceFilter] = useState<string>("all");
   const [categoryFilter, setCategoryFilter] = useState<string>("all");
   const [sortOption, setSortOption] = useState<string>("default");
-  const [medicines, setMedicines] = useState<FrontendMedicine[]>([]);
+  const [medicines, setMedicines] = useState<MedicineCard[]>([]);
   const [loading, setLoading] = useState<boolean>(true);
   const [error, setError] = useState<string | null>(null);
 
@@ -60,8 +62,7 @@ const Medicines: React.FC = () => {
       detox: "🍃",
       digestion: "🌿",
       antidiabetic: "🩸",        
-      antimalarial: "🦟",     
-      antiinflammatory: "❄️",  
+      antimalarial: "🦟", 
       antimicrobial: "🧫",  
       cardiac: "❤️",      
       painkiller: "💊",
@@ -74,6 +75,11 @@ const Medicines: React.FC = () => {
     
     return categoryMap[category.toLowerCase()] || "💊";
   };
+
+  const handleMedicineClick = (id: number) => {
+    navigate(`/medicines/${id}`);
+  };
+  
 
    if (loading) {
     return <div>Loading medicines...</div>;
@@ -175,7 +181,11 @@ const Medicines: React.FC = () => {
 
       <div className="medicines-grid">
         {sortedMedicines.map((medicine) => (
-          <div key={medicine.id} className="medicine-card">
+          <div 
+            key={medicine.id} 
+            className="medicine-card"
+            onClick={() => handleMedicineClick(medicine.id)}
+          >
             <div className="medicine-emoji">
               <span className="emoji">{medicine.image}</span>
               <span className="medicine-category">{medicine.category}</span>

@@ -6,6 +6,7 @@ import Home from "./pages/Home";
 import ProtectedRoute from "./ProtectedRoute";
 import Medicines from "./pages/Medicines";
 import Layout from "./layout/Layout";
+import MedicineDetails from "./components/MedicineDetails";
 
 function Root() {
   return (
@@ -16,6 +17,7 @@ function Root() {
         <Route element={<Layout />}> {/* Wrap wszystkich chronionych ścieżek w Layout */}
           <Route path="/home" element={<Home />} />
           <Route path="/medicines" element={<Medicines />} />
+          <Route path="/medicines/:id" element={<MedicineDetails />} />
           {/* Other protected routes */}
         </Route>
       </Route>

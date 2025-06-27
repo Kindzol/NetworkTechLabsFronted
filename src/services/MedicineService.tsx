@@ -14,7 +14,7 @@ export interface Medicine {
   strength: string;
   ingredients: string;
   price: number;
-  image?: string; // optional for frontend display
+  image?: string;
 }
 
 export const getAllMedicines = async (): Promise<Medicine[]> => {
@@ -30,6 +30,22 @@ export const getAllMedicines = async (): Promise<Medicine[]> => {
 
   if (!response.ok) {
     throw new Error("Failed to fetch medicines");
+  }
+
+  return response.json();
+};
+
+export const getMedicineById = async (id: number): Promise<Medicine> => {
+  const token = getAuthToken();
+  
+  const response = await fetch(`${API_BASE_URL}/medicines/${id}`, {
+    headers: {
+      "Authorization": `Bearer ${token}`
+    }
+  });
+
+  if (!response.ok) {
+    throw new Error("Failed to fetch medicine");
   }
 
   return response.json();

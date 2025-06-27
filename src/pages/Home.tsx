@@ -12,7 +12,12 @@ const Home: React.FC = () => {
             online pharmacy. Traditional remedies meet modern care.
           </p>
           <div className="hero-buttons">
-            <button className="btn btn-primary">Start Shopping</button>
+            <button
+              className="btn btn-primary"
+              onClick={() => window.location.href = "/medicines"}
+            >
+              Start Shopping
+            </button>
             <button className="btn btn-secondary">Learn More</button>
           </div>
         </div>
