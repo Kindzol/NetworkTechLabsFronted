@@ -23,7 +23,8 @@ const Home: React.FC = () => {
         </div>
         <div className="hero-image">
           <img
-            src="https://images.unsplash.com/photo-1585320806297-9794b3e4eeae?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80"
+            // src="https://images.unsplash.com/photo-1585320806297-9794b3e4eeae?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80"
+            src={require("herbs2.webp")}
             alt="Medicinal plants"
           />
         </div>
