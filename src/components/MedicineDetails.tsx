@@ -2,6 +2,7 @@ import React, { useState } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import { getMedicineById } from "../services/MedicineService";
 import { Medicine } from "../services/MedicineService";
+import { useCart } from "../contexts/CartContext";
 import "./MedicineDetails.css";
 import { FaArrowLeft, FaCartPlus } from "react-icons/fa6";
 
@@ -12,6 +13,8 @@ const MedicineDetails: React.FC = () => {
   const [loading, setLoading] = React.useState(true);
   const [error, setError] = React.useState<string | null>(null);
   const [quantity, setQuantity] = useState(1);
+  const [showSuccess, setShowSuccess] = useState(false);
+  const { addToCart } = useCart();
 
   React.useEffect(() => {
     const fetchMedicine = async () => {
@@ -88,7 +91,6 @@ const MedicineDetails: React.FC = () => {
               <label htmlFor="quantity">Quantity:</label>
               <input
                 id="quantity"
-                type="number"
                 min="1"
                 value={quantity}
                 onChange={(e) => setQuantity(Math.max(1, parseInt(e.target.value) || 1))}
@@ -102,6 +104,13 @@ const MedicineDetails: React.FC = () => {
             >
               <FaCartPlus /> Add to Cart
             </button>
+
+            {showSuccess && (
+              <div className="success-message">
+                <div className="success-icon">✓</div>
+                <p>Successfully added to cart!</p>
+              </div>
+            )}
           </div>
         </div>
       </div>

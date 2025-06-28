@@ -154,6 +154,57 @@
   font-size: 0.9rem;
 }
 
+/* Add these styles to your existing Medicines.css */
+
+.add-to-cart-btn {
+  background-color: var(--primary-color);
+  color: white;
+  border: none;
+  padding: 8px 12px;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background-color 0.3s;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.add-to-cart-btn:hover {
+  background-color: var(--secondary-color);
+}
+
+.add-to-cart-btn:active {
+  transform: scale(0.98);
+}
+
+.success-message {
+  position: absolute;
+  bottom: -10px;
+  right: 10px;
+  background-color: #4CAF50;
+  color: white;
+  padding: 5px 10px;
+  border-radius: 4px;
+  font-size: 0.8rem;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  animation: fadeIn 0.3s;
+}
+
+.success-icon {
+  font-size: 0.9rem;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(5px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.medicine-info {
+  position: relative;
+}
+
 @media (max-width: 1200px) {
   .medicines-grid {
     grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));

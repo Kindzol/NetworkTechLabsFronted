@@ -3,6 +3,7 @@ import { useNavigate } from "react-router-dom";
 import "./Medicines.css";
 import { getAllMedicines } from "../services/MedicineService";
 import { isAuthenticated } from "services/authService";
+import { useCart } from "contexts/CartContext";
 
 interface MedicineCard {
   id: number;
@@ -15,13 +16,14 @@ interface MedicineCard {
 
 const Medicines: React.FC = () => {
   const navigate = useNavigate();
-  const [cartItems, setCartItems] = useState<number>(0);
+  const { addToCart } = useCart();
   const [priceFilter, setPriceFilter] = useState<string>("all");
   const [categoryFilter, setCategoryFilter] = useState<string>("all");
   const [sortOption, setSortOption] = useState<string>("default");
   const [medicines, setMedicines] = useState<MedicineCard[]>([]);
   const [loading, setLoading] = useState<boolean>(true);
   const [error, setError] = useState<string | null>(null);
+  const [showSuccess, setShowSuccess] = useState<{ [key: number]: boolean }>({});
 
   useEffect(() => {
     if (!isAuthenticated()) {
@@ -79,19 +81,32 @@ const Medicines: React.FC = () => {
   const handleMedicineClick = (id: number) => {
     navigate(`/medicines/${id}`);
   };
-  
 
-   if (loading) {
+  const handleAddToCart = (e: React.MouseEvent, medicine: MedicineCard) => {
+    e.stopPropagation();
+    
+    addToCart({
+      id: medicine.id,
+      name: medicine.name,
+      price: medicine.price,
+      image: medicine.image,
+      category: undefined
+    });
+
+    setShowSuccess(prev => ({ ...prev, [medicine.id]: true }));
+    
+    setTimeout(() => {
+      setShowSuccess(prev => ({ ...prev, [medicine.id]: false }));
+    }, 3000);
+  };
+
+  if (loading) {
     return <div>Loading medicines...</div>;
   }
 
   if (error) {
     return <div className="error-message">{error}</div>;
   }
-
-  const addToCart = () => {
-    setCartItems(cartItems + 1);
-  };
 
   const filteredMedicines = medicines.filter(medicine => {
     const matchesPrice = 
@@ -195,10 +210,19 @@ const Medicines: React.FC = () => {
               <p className="medicine-description">{medicine.description}</p>
               <div className="medicine-footer">
                 <span className="medicine-price">{formatPrice(medicine.price)}</span>
-                <button className="add-to-cart-btn" onClick={addToCart}>
+                <button 
+                  className="add-to-cart-btn" 
+                  onClick={(e) => handleAddToCart(e, medicine)}
+                >
                   <i className="fas fa-cart-plus"></i> Add
                 </button>
               </div>
+              {showSuccess[medicine.id] && (
+                <div className="success-message">
+                  <div className="success-icon">✓</div>
+                  <p>Added to cart!</p>
+                </div>
+              )}
             </div>
           </div>
         ))}

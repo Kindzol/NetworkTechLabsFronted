@@ -7,9 +7,12 @@ import ProtectedRoute from "./ProtectedRoute";
 import Medicines from "./pages/Medicines";
 import Layout from "./layout/Layout";
 import MedicineDetails from "./components/MedicineDetails";
+import { CartProvider } from "contexts/CartContext"
+import Cart from "./pages/Cart";
 
 function Root() {
   return (
+    <CartProvider>
     <Routes>
       <Route path="/" element={<Login />} />
       <Route path="/register" element={<Register />} />
@@ -18,10 +21,11 @@ function Root() {
           <Route path="/home" element={<Home />} />
           <Route path="/medicines" element={<Medicines />} />
           <Route path="/medicines/:id" element={<MedicineDetails />} />
-          {/* Other protected routes */}
+          <Route path="/cart" element={<Cart/>}/>
         </Route>
       </Route>
     </Routes>
+    </CartProvider>
   );
 }
 
