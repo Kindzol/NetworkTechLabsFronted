@@ -4,7 +4,7 @@ import { getMedicineById } from "../services/MedicineService";
 import { Medicine } from "../services/MedicineService";
 import { useCart } from "../contexts/CartContext";
 import "./MedicineDetails.css";
-import { FaArrowLeft, FaCartPlus } from "react-icons/fa6";
+import { FaArrowLeft, FaCartPlus, FaPlus, FaMinus } from "react-icons/fa6";
 
 const MedicineDetails: React.FC = () => {
   const { id } = useParams<{ id: string }>();
@@ -54,11 +54,34 @@ const MedicineDetails: React.FC = () => {
   };
 
   const handleAddToCart = () => {
-    console.log(`Added ${quantity} of ${medicine?.name} to cart`);
-  };
+  if (medicine) {
+    const cartItem = {
+      id: medicine.id,
+      name: medicine.name,
+      price: medicine.price,
+      image: getMedicineImage(medicine.category),
+      category: medicine.category.toLowerCase()
+    };
+
+    for (let i = 0; i < quantity; i++) {
+      addToCart(cartItem);
+    }
+
+    setShowSuccess(true);
+    setTimeout(() => setShowSuccess(false), 3000);
+  }
+};
 
   const handleGoBack = () => {
     navigate(-1);
+  };
+
+  const increaseQuantity = () => {
+    setQuantity(prev => prev + 1);
+  };
+
+  const decreaseQuantity = () => {
+    setQuantity(prev => (prev > 1 ? prev - 1 : 1));
   };
 
   if (loading) return <div className="medicine-details-page2">Loading...</div>;
@@ -89,13 +112,17 @@ const MedicineDetails: React.FC = () => {
           <div className="add-to-cart-section2">
             <div className="quantity-selector2">
               <label htmlFor="quantity">Quantity:</label>
-              <input
-                id="quantity"
-                min="1"
-                value={quantity}
-                onChange={(e) => setQuantity(Math.max(1, parseInt(e.target.value) || 1))}
-                className="quantity-input2"
-              />
+              <div className="quantity-controls">
+
+                <input
+                  id="quantity"
+                  type="number"
+                  min="1"
+                  value={quantity}
+                  onChange={(e) => setQuantity(Math.max(1, parseInt(e.target.value) || 1))}
+                  className="quantity-input2"
+                />
+              </div>
             </div>
             
             <button 

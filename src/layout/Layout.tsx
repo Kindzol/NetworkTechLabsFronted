@@ -89,7 +89,13 @@ const Layout: React.FC = () => {
                 <div className="cart-preview" onClick={(e) => e.stopPropagation()}>
                   <h3>Your Cart</h3>
                   {cartItems.length === 0 ? (
-                    <p>Your cart is empty</p>
+                    <div className="empty-cart-message">
+                      <i className="fas fa-shopping-cart"></i>
+                      <p>Your cart is empty</p>
+                      <Link to="/medicines" className="shop-now-btn" onClick={() => setShowCartPreview(false)}>
+                        Shop Now
+                      </Link>
+                    </div>
                   ) : (
                     <>
                       <div className="cart-preview-items">

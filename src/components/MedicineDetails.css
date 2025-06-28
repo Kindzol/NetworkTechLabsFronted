@@ -93,6 +93,8 @@
   border-radius: var(--border-radius);
   text-align: center;
   font-size: 1rem;
+  position: relative;
+  top: -7px;
 }
 
 .add-to-cart-btn2 {
