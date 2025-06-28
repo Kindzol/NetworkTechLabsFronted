@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useState } from "react";
 import { useCart } from "contexts/CartContext"
 import { Link } from "react-router-dom";
 import "./Cart.css";
@@ -11,7 +11,27 @@ const Cart: React.FC = () => {
     getTotalPrice,
   } = useCart();
 
+  const [showConfirmDialog, setShowConfirmDialog] = useState(false);
+  const [itemToRemove, setItemToRemove] = useState<number | null>(null);
   const shippingCost = 12;
+
+  const handleRemoveClick = (id: number) => {
+    setItemToRemove(id);
+    setShowConfirmDialog(true);
+  };
+
+  const confirmRemove = () => {
+    if (itemToRemove !== null) {
+      removeFromCart(itemToRemove);
+    }
+    setShowConfirmDialog(false);
+    setItemToRemove(null);
+  };
+
+  const cancelRemove = () => {
+    setShowConfirmDialog(false);
+    setItemToRemove(null);
+  };
 
   return (
     <div className="cart-page">
@@ -44,7 +64,10 @@ const Cart: React.FC = () => {
                 </div>
                 <div className="item-total">
                   <p>{(item.price * item.quantity).toFixed(2)} zł</p>
-                  <button onClick={() => removeFromCart(item.id)} className="remove-btn">
+                  <button 
+                    onClick={() => handleRemoveClick(item.id)} 
+                    className="remove-btn"
+                  >
                     Remove
                   </button>
                 </div>
@@ -69,6 +92,24 @@ const Cart: React.FC = () => {
           </div>
         </div>
       )}
+
+      {showConfirmDialog && (
+      <div className="confirm-dialog-overlay">
+        <div className="confirm-dialog">
+          <div className="dialog-icon">🗑️</div>
+          <h3>Are you sure you want to remove this medicine?</h3>
+          <p className="dialog-message">This action cannot be undone.</p>
+          <div className="dialog-buttons">
+            <button onClick={cancelRemove} className="cancel-btn">
+              Cancel
+            </button>
+            <button onClick={confirmRemove} className="confirm-btn">
+              Yes, Remove
+            </button>
+          </div>
+        </div>
+      </div>
+    )}
     </div>
   );
 };
