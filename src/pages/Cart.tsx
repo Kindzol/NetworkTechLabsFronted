@@ -11,6 +11,8 @@ const Cart: React.FC = () => {
     getTotalPrice,
   } = useCart();
 
+  const shippingCost = 12;
+
   return (
     <div className="cart-page">
       <h1>Your Shopping Cart</h1>
@@ -31,25 +33,18 @@ const Cart: React.FC = () => {
                   <h3>{item.name}</h3>
                   <p>Price: {item.price.toFixed(2)} zł</p>
                   <div className="quantity-controls">
-                    <button
-                      onClick={() => updateQuantity(item.id, item.quantity - 1)}
-                    >
+                    <button onClick={() => updateQuantity(item.id, item.quantity - 1)}>
                       -
                     </button>
                     <span>{item.quantity}</span>
-                    <button
-                      onClick={() => updateQuantity(item.id, item.quantity + 1)}
-                    >
+                    <button onClick={() => updateQuantity(item.id, item.quantity + 1)}>
                       +
                     </button>
                   </div>
                 </div>
                 <div className="item-total">
                   <p>{(item.price * item.quantity).toFixed(2)} zł</p>
-                  <button
-                    onClick={() => removeFromCart(item.id)}
-                    className="remove-btn"
-                  >
+                  <button onClick={() => removeFromCart(item.id)} className="remove-btn">
                     Remove
                   </button>
                 </div>
@@ -64,11 +59,11 @@ const Cart: React.FC = () => {
             </div>
             <div className="summary-row">
               <span>Shipping</span>
-              <span>Free</span>
+              <span>{shippingCost.toFixed(2)} zł</span>
             </div>
             <div className="summary-row total">
               <span>Total</span>
-              <span>{getTotalPrice().toFixed(2)} zł</span>
+              <span>{(getTotalPrice() + shippingCost).toFixed(2)} zł</span>
             </div>
             <button className="checkout-btn">Proceed to finalize your order</button>
           </div>
