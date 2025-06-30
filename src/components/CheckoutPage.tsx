@@ -7,6 +7,7 @@ const CheckoutPage: React.FC = () => {
   const { getTotalPrice, clearCart, cartItems } = useCart();
   const navigate = useNavigate();
   const [showSuccessDialog, setShowSuccessDialog] = useState(false);
+  const [showConfirmationDialog, setShowConfirmationDialog] = useState(false);
 
   const [formData, setFormData] = useState({
     firstName: "",
@@ -20,8 +21,7 @@ const CheckoutPage: React.FC = () => {
     postalCode: "",
     paymentMethod: "cod",
     shippingMethod: "gls"
-    });
-
+  });
 
   const shippingOptions = [
     { id: "gls", name: "GLS", price: 15.00 },
@@ -38,22 +38,28 @@ const CheckoutPage: React.FC = () => {
   };
 
   const handleSubmit = (e: React.FormEvent) => {
-  e.preventDefault();
-  navigate("/order-confirmation", {
-    state: {
-      cartItems,
-      formData,
-      shipping: selectedShipping,
-      total: getTotalPrice() + selectedShipping.price
-    }
-  });
-  clearCart();
-};
+    e.preventDefault();
+    setShowConfirmationDialog(true);
+  };
+
+  const confirmOrder = () => {
+    setShowConfirmationDialog(false);
+    navigate("/order-confirmation", {
+      state: {
+        cartItems,
+        formData,
+        shipping: selectedShipping,
+        total: getTotalPrice() + selectedShipping.price
+      }
+    });
+    clearCart();
+  };
 
   const closeSuccessDialog = () => {
     setShowSuccessDialog(false);
     navigate("/");
   };
+
 
   return (
     <div className="checkout-page">
@@ -231,10 +237,35 @@ const CheckoutPage: React.FC = () => {
         </div>
       </form>
 
+      {showConfirmationDialog && (
+              <div className="confirmation-dialog-overlay">
+                <div className="confirmation-dialog">
+                  <h3>Are you sure you want to place this order?</h3>
+                  <p className="dialog-message">
+                    Please review your order details before confirming.
+                  </p>
+                  <div className="dialog-buttons">
+                    <button 
+                      onClick={() => setShowConfirmationDialog(false)} 
+                      className="cancel-btn"
+                    >
+                      Cancel
+                    </button>
+                    <button 
+                      onClick={confirmOrder} 
+                      className="confirm-btn"
+                    >
+                      Yes, Confirm Order
+                    </button>
+                  </div>
+                </div>
+              </div>
+            )}
+      
       {showSuccessDialog && (
         <div className="success-dialog-overlay">
           <div className="success-dialog">
-            <div className="dialog-icon">🎉</div>
+            <div className="dialog-icon"></div>
             <h3>Thank you for your purchase!</h3>
             <p className="dialog-message">
               Your order has been placed successfully. We'll send you a confirmation email shortly.
