@@ -11,6 +11,10 @@ import { CartProvider } from "contexts/CartContext"
 import Cart from "./pages/Cart";
 import Checkout from "./components/CheckoutPage";
 import OrderConfirmationPage from "./components/OrderConfirmationPage";
+import Profile from "./pages/Profile";
+import Cosmetics from "./pages/Cosmetics";
+import Supplements from "./pages/Supplements";
+import Oils from "./pages/Oils";
 
 function Root() {
   return (
@@ -26,6 +30,10 @@ function Root() {
           <Route path="/cart" element={<Cart/>}/>
           <Route path="/checkout" element={<Checkout/>} />
           <Route path="/order-confirmation" element={<OrderConfirmationPage />} />
+          <Route path="/profile" element={<Profile/>} />
+          <Route path="/cosmetics" element={<Cosmetics />} />
+          <Route path="/supplements" element={<Supplements />} />
+          <Route path="/oils" element={<Oils />} />
         </Route>
       </Route>
     </Routes>

@@ -25,6 +25,30 @@ const Medicines: React.FC = () => {
   const [error, setError] = useState<string | null>(null);
   const [showSuccess, setShowSuccess] = useState<{ [key: number]: boolean }>({});
 
+  const cosmeticCategories = [
+  "cream", 
+  "serum", 
+  "shampoo", 
+  "lotion",
+  "mask"
+];
+
+  const supplementCategories = [
+    "vitamins",
+    "minerals",
+    "herbal",
+    "protein",
+    "probiotics"
+  ];
+
+  const oilCategories = [
+    "carrier oils", 
+    "essential oils", 
+    "therapeutic oils", 
+    "hair oils",
+    "medicated oils"
+  ];
+
   useEffect(() => {
     if (!isAuthenticated()) {
       setError("Please log in to view medicines");
@@ -109,17 +133,21 @@ const Medicines: React.FC = () => {
   }
 
   const filteredMedicines = medicines.filter(medicine => {
+    const isNotCosmetic = !cosmeticCategories.includes(medicine.category.toLowerCase());
+    const isNotSupplement = !supplementCategories.includes(medicine.category.toLowerCase());
+    const isNotOil = !oilCategories.includes(medicine.category.toLowerCase());
+
     const matchesPrice = 
       priceFilter === "all" || 
       (priceFilter === "under15" && medicine.price < 15) ||
       (priceFilter === "15to25" && medicine.price >= 15 && medicine.price <= 25) ||
       (priceFilter === "over25" && medicine.price > 25);
-    
+
     const matchesCategory = 
       categoryFilter === "all" || 
       medicine.category === categoryFilter;
-    
-    return matchesPrice && matchesCategory;
+
+    return isNotCosmetic && isNotSupplement && isNotOil && matchesPrice && matchesCategory;
   });
 
   const sortedMedicines = [...filteredMedicines].sort((a, b) => {
@@ -137,7 +165,10 @@ const Medicines: React.FC = () => {
     }
   });
 
-  const categories = Array.from(new Set(medicines.map(m => m.category)));
+  const categories = Array.from(new Set(medicines
+  .filter(medicine => !cosmeticCategories.includes(medicine.category.toLowerCase()))
+  .map(m => m.category)
+));
 
   const formatPrice = (price: number) => {
     return `${price.toFixed(2)} zł`;

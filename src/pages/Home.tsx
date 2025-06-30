@@ -18,7 +18,12 @@ const Home: React.FC = () => {
             >
               Start Shopping
             </button>
-            <button className="btn btn-secondary">Learn More</button>
+            <button
+              className="btn btn-secondary"
+              onClick={() => window.open("https://wppt.pwr.edu.pl", "_blank")}
+            >
+              Learn More
+            </button>
           </div>
         </div>
         <div className="hero-image">

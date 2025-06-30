@@ -48,7 +48,22 @@ const MedicineDetails: React.FC = () => {
       energy: "⚡",
       vision: "👁️",
       bones: "🦴",
-      antiviral: "🦠"
+      antiviral: "🦠",
+      vitamins: "🍊",
+      minerals: "🪨",
+      herbal: "🌿",
+      protein: "💪",
+      probiotics: "🦠",
+      "carrier oils": "🌰",
+      "essential oils": "🌸",
+      "therapeutic oils": "🌿",
+      "hair oils": "🌺",
+      "medicated oils": "🍃",
+      cream: "🧴",
+      serum: "💧",
+      shampoo: "🧼",
+      lotion: "🌸",
+      mask: "🧖‍♀️"
     };
     return categoryMap[category.toLowerCase()] || "💊";
   };
@@ -94,7 +109,7 @@ const MedicineDetails: React.FC = () => {
         onClick={handleGoBack}
         className="back-button2"
       >
-        <FaArrowLeft /> Back to Medicines
+        <FaArrowLeft /> Back to shopping
       </button>
       
       <div className="medicine-header2">
