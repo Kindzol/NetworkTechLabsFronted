@@ -1,6 +1,6 @@
 import React, { useState } from "react";
-import { useCart } from "contexts/CartContext"
-import { Link } from "react-router-dom";
+import { useCart } from "contexts/CartContext";
+import { Link, useNavigate } from "react-router-dom";
 import "./Cart.css";
 
 const Cart: React.FC = () => {
@@ -10,7 +10,8 @@ const Cart: React.FC = () => {
     updateQuantity,
     getTotalPrice,
   } = useCart();
-
+  
+  const navigate = useNavigate();
   const [showConfirmDialog, setShowConfirmDialog] = useState(false);
   const [itemToRemove, setItemToRemove] = useState<number | null>(null);
   const shippingCost = 12;
@@ -31,6 +32,10 @@ const Cart: React.FC = () => {
   const cancelRemove = () => {
     setShowConfirmDialog(false);
     setItemToRemove(null);
+  };
+
+  const handleCheckout = () => {
+    navigate("/checkout");
   };
 
   return (
@@ -68,7 +73,7 @@ const Cart: React.FC = () => {
                     onClick={() => handleRemoveClick(item.id)} 
                     className="remove-btn"
                   >
-                    Remove
+                    <i className="fas fa-trash-alt"></i> Remove
                   </button>
                 </div>
               </div>
@@ -81,35 +86,42 @@ const Cart: React.FC = () => {
               <span>{getTotalPrice().toFixed(2)} zł</span>
             </div>
             <div className="summary-row">
-              <span>Shipping</span>
+              <span>Shipping cost from:</span>
               <span>{shippingCost.toFixed(2)} zł</span>
             </div>
             <div className="summary-row total">
               <span>Total</span>
               <span>{(getTotalPrice() + shippingCost).toFixed(2)} zł</span>
             </div>
-            <button className="checkout-btn">Proceed to finalize your order</button>
+            <button 
+              className="checkout-btn"
+              onClick={handleCheckout}
+            >
+            Proceed to Finalize Your Order
+            </button>
           </div>
         </div>
       )}
 
       {showConfirmDialog && (
-      <div className="confirm-dialog-overlay">
-        <div className="confirm-dialog">
-          <div className="dialog-icon">🗑️</div>
-          <h3>Are you sure you want to remove this medicine?</h3>
-          <p className="dialog-message">This action cannot be undone.</p>
-          <div className="dialog-buttons">
-            <button onClick={cancelRemove} className="cancel-btn">
-              Cancel
-            </button>
-            <button onClick={confirmRemove} className="confirm-btn">
-              Yes, Remove
-            </button>
+        <div className="confirm-dialog-overlay">
+          <div className="confirm-dialog">
+            <div className="dialog-icon">
+              <i className="fas fa-exclamation-circle"></i>
+            </div>
+            <h3>Are you sure you want to remove this item?</h3>
+            <p className="dialog-message">This action cannot be undone.</p>
+            <div className="dialog-buttons">
+              <button onClick={cancelRemove} className="cancel-btn">
+                Cancel
+              </button>
+              <button onClick={confirmRemove} className="confirm-btn">
+                Yes, Remove
+              </button>
+            </div>
           </div>
         </div>
-      </div>
-    )}
+      )}
     </div>
   );
 };

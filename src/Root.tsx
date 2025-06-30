@@ -9,6 +9,8 @@ import Layout from "./layout/Layout";
 import MedicineDetails from "./components/MedicineDetails";
 import { CartProvider } from "contexts/CartContext"
 import Cart from "./pages/Cart";
+import Checkout from "./components/CheckoutPage";
+import OrderConfirmationPage from "./components/OrderConfirmationPage";
 
 function Root() {
   return (
@@ -22,6 +24,8 @@ function Root() {
           <Route path="/medicines" element={<Medicines />} />
           <Route path="/medicines/:id" element={<MedicineDetails />} />
           <Route path="/cart" element={<Cart/>}/>
+          <Route path="/checkout" element={<Checkout/>} />
+          <Route path="/order-confirmation" element={<OrderConfirmationPage />} />
         </Route>
       </Route>
     </Routes>
