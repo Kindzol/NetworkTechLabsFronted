@@ -8,15 +8,15 @@ import Medicines from "./pages/Medicines";
 import Layout from "./layout/Layout";
 import MedicineDetails from "./components/MedicineDetails";
 import { CartProvider } from "contexts/CartContext"
-import Cart from "./pages/Cart";
+import Cart from "./pages/ShoppingCart";
 import Checkout from "./components/CheckoutPage";
 import OrderConfirmationPage from "./components/OrderConfirmationPage";
-import Profile from "./pages/Profile";
+import Profile from "./sidebar/Profile";
 import Cosmetics from "./pages/Cosmetics";
 import Supplements from "./pages/Supplements";
 import Oils from "./pages/Oils";
 import { OrderProvider } from "contexts/OrderContext";
-import OrdersPage from "./components/OrdersPage";
+import OrdersPage from "./sidebar/OrdersPage";
 
 function Root() {
   return (

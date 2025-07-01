@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import { useCart } from "contexts/CartContext";
 import { Link, useNavigate } from "react-router-dom";
-import "./Cart.css";
+import "./ShoppingCart.css";
 
 const Cart: React.FC = () => {
   const {
