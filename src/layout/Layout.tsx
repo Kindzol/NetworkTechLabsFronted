@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import { Link, Outlet, useLocation, useNavigate } from "react-router-dom";
 import { useCart } from "contexts/CartContext";
+import { useTheme } from "contexts/ThemeContext";
 import "./Layout.css";
 
 const Layout: React.FC = () => {
@@ -9,6 +10,7 @@ const Layout: React.FC = () => {
   const navigate = useNavigate();
   const location = useLocation();
   const { cartItems, getTotalItems } = useCart();
+  const { theme, toggleTheme } = useTheme();
 
   const handleLogout = (): void => {
     navigate("/");
@@ -35,7 +37,7 @@ const Layout: React.FC = () => {
   };
 
   return (
-    <div className="app-container" onClick={handleClickOutside}>
+    <div className={`app-container ${theme}`} onClick={handleClickOutside}>
       {/* Header */}
       <header className="header">
         <nav className="navbar">
@@ -163,10 +165,14 @@ const Layout: React.FC = () => {
                     <i className="fas fa-shopping-bag"></i>
                     My Orders
                   </Link>
-                  <Link to="/settings" className="dropdown-item">
-                    <i className="fas fa-cog"></i>
-                    Settings
-                  </Link>
+                  <div className="dropdown-divider"></div>
+                  <button 
+                    className="dropdown-item"
+                    onClick={() => toggleTheme(theme === 'light' ? 'dark' : 'light')}
+                  >
+                    <i className={`fas fa-${theme === 'light' ? 'moon' : 'sun'}`}></i>
+                    {theme === 'light' ? 'Dark Mode' : 'Light Mode'}
+                  </button>
                   <div className="dropdown-divider"></div>
                   <Link
                     to="/"

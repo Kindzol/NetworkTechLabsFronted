@@ -3,11 +3,14 @@ import ReactDOM from "react-dom/client";
 import { BrowserRouter } from "react-router-dom";
 import Root from "./Root";
 import "./index.css";
+import { ThemeProvider } from './contexts/ThemeContext';
 
-ReactDOM.createRoot(document.getElementById("root")!).render(
+ReactDOM.createRoot(document.getElementById('root')!).render(
   <React.StrictMode>
     <BrowserRouter>
-      <Root />
+      <ThemeProvider>
+        <Root />
+      </ThemeProvider>
     </BrowserRouter>
   </React.StrictMode>
 );
