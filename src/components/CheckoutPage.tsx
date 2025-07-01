@@ -2,12 +2,16 @@ import React, { useState } from "react";
 import { useCart } from "contexts/CartContext";
 import { useNavigate } from "react-router-dom";
 import "./CheckoutPage.css";
+import { useOrders } from "contexts/OrderContext";
 
 const CheckoutPage: React.FC = () => {
   const { getTotalPrice, clearCart, cartItems } = useCart();
   const navigate = useNavigate();
   const [showSuccessDialog, setShowSuccessDialog] = useState(false);
   const [showConfirmationDialog, setShowConfirmationDialog] = useState(false);
+  const { addOrder } = useOrders();
+  const [orderId, setOrderId] = useState<string | null>(null);
+
 
   const [formData, setFormData] = useState({
     firstName: "",
@@ -42,8 +46,27 @@ const CheckoutPage: React.FC = () => {
     setShowConfirmationDialog(true);
   };
 
+  const closeSuccessDialog = () => {
+    setShowSuccessDialog(false);
+    navigate("/");
+  };
+
   const confirmOrder = () => {
-    setShowConfirmationDialog(false);
+    const newOrder = {
+      items: cartItems,
+      total: getTotalPrice() + selectedShipping.price,
+      shipping: selectedShipping,
+      customerInfo: {
+        phone: formData.phone,
+        firstName: formData.firstName,
+        lastName: formData.lastName,
+        email: formData.email,
+        address: `${formData.street} ${formData.buildingNumber}, ${formData.city}`
+      }
+    };
+    
+    addOrder(newOrder);
+    
     navigate("/order-confirmation", {
       state: {
         cartItems,
@@ -53,11 +76,6 @@ const CheckoutPage: React.FC = () => {
       }
     });
     clearCart();
-  };
-
-  const closeSuccessDialog = () => {
-    setShowSuccessDialog(false);
-    navigate("/");
   };
 
 

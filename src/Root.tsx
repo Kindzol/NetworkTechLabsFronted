@@ -15,15 +15,18 @@ import Profile from "./pages/Profile";
 import Cosmetics from "./pages/Cosmetics";
 import Supplements from "./pages/Supplements";
 import Oils from "./pages/Oils";
+import { OrderProvider } from "contexts/OrderContext";
+import OrdersPage from "./components/OrdersPage";
 
 function Root() {
   return (
+    <OrderProvider>
     <CartProvider>
     <Routes>
       <Route path="/" element={<Login />} />
       <Route path="/register" element={<Register />} />
       <Route element={<ProtectedRoute />}>
-        <Route element={<Layout />}> {/* Wrap wszystkich chronionych ścieżek w Layout */}
+        <Route element={<Layout />}>
           <Route path="/home" element={<Home />} />
           <Route path="/medicines" element={<Medicines />} />
           <Route path="/medicines/:id" element={<MedicineDetails />} />
@@ -34,10 +37,12 @@ function Root() {
           <Route path="/cosmetics" element={<Cosmetics />} />
           <Route path="/supplements" element={<Supplements />} />
           <Route path="/oils" element={<Oils />} />
+          <Route path="/orders" element={<OrdersPage />} />
         </Route>
       </Route>
     </Routes>
     </CartProvider>
+    </OrderProvider>
   );
 }
 
