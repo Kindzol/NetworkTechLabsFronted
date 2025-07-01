@@ -28,7 +28,7 @@ interface Order {
 
 interface OrderContextType {
   orders: Order[];
-  addOrder: (newOrder: Omit<Order, 'id' | 'date'>) => void;
+  addOrder: (order: Order) => void;
 }
 
 const OrderContext = createContext<OrderContextType | undefined>(undefined);
@@ -36,14 +36,9 @@ const OrderContext = createContext<OrderContextType | undefined>(undefined);
 export const OrderProvider: React.FC<{children: ReactNode}> = ({ children }) => {
   const [orders, setOrders] = useState<Order[]>([]);
 
-  const addOrder = (newOrder: Omit<Order, 'id' | 'date'>) => {
-    const order: Order = {
-      ...newOrder,
-      id: `ORD-${Date.now()}`,
-      date: new Date().toISOString(),
-    };
-    setOrders(prev => [...prev, order]);
-  };
+const addOrder = (newOrder: Order) => {
+  setOrders(prevOrders => [newOrder, ...prevOrders]); 
+};
 
   return (
     <OrderContext.Provider value={{ orders, addOrder }}>

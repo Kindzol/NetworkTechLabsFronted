@@ -53,6 +53,8 @@ const CheckoutPage: React.FC = () => {
 
   const confirmOrder = () => {
     const newOrder = {
+      id: Date.now().toString(),
+      date: new Date().toISOString(),
       items: cartItems,
       total: getTotalPrice() + selectedShipping.price,
       shipping: selectedShipping,

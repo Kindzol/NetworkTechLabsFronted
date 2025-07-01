@@ -1,19 +1,24 @@
 import React from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import "./OrderConfirmationPage.css";
+import { useOrders } from "contexts/OrderContext";
 
 const OrderConfirmationPage: React.FC = () => {
   const { state } = useLocation();
+  const { orders } = useOrders();
   const navigate = useNavigate();
 
-  return (
+   const orderIndex = orders.findIndex(o => o.id === state?.order?.id);
+  const orderNumber = orderIndex !== -1 ? orders.length - orderIndex : 1;
+
+   return (
     <div className="confirmation-page">
       <div className="confirmation-container">
         <div className="confirmation-header">
           <h1>Thank you for your order!</h1>
-            <p className="confirmation-subtitle">
-            Your order #{Math.floor(10000 + Math.random() * 90000)} has been placed successfully.
-            </p>
+          <p className="confirmation-subtitle">
+            Your order #{orderNumber} has been placed successfully.
+          </p>
         </div>
 
         <div className="order-summary-section">

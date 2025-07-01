@@ -5,11 +5,15 @@ import "./OrdersPage.css";
 const OrdersPage: React.FC = () => {
   const { orders } = useOrders();
 
+  const sortedOrders = [...orders].sort((a, b) => 
+    new Date(b.date).getTime() - new Date(a.date).getTime()
+  );
+
   return (
     <div className="orders-page">
       <h1>My Orders</h1>
       
-      {orders.length === 0 ? (
+      {sortedOrders.length === 0 ? (
         <div className="empty-orders">
           <i className="fas fa-box-open"></i>
           <p>You haven't placed any orders yet</p>
@@ -17,10 +21,10 @@ const OrdersPage: React.FC = () => {
         </div>
       ) : (
         <div className="orders-list">
-          {orders.map(order => (
+          {sortedOrders.map((order, index) => (
             <div key={order.id} className="order-card">
               <div className="order-header">
-                <h3>Order #{order.id}</h3>
+                <h3>Order #{sortedOrders.length - index}</h3>
                 <span className="order-date">
                   {new Date(order.date).toLocaleDateString()}
                 </span>
