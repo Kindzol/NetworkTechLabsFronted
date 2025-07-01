@@ -59,6 +59,7 @@ function Login() {
   };
 
   return (
+    <div className="background">
     <div className="login-container">
       <div className="login-content">
         <div className="logo-section">
@@ -138,6 +139,7 @@ function Login() {
           </form>
         </div>
       </div>
+    </div>
     </div>
   );
 }
