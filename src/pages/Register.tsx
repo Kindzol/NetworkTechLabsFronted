@@ -1,6 +1,5 @@
 import React, { useState } from "react";
 import { Link } from "react-router-dom";
-import { FaUser, FaEnvelope, FaLock, FaLeaf } from "react-icons/fa6";
 import "./Register.css";
 
 function Register() {
@@ -22,9 +21,9 @@ function Register() {
     <div className="background">
       <div className="register-container">
         <div className="logo-section">
-          <div className="logo-icon">
-            <FaLeaf />
-          </div>
+            <div className="logo-icon">
+            <i className="fa-solid fa-leaf" style={{ color: "#fff", fontSize: "3.5rem" }}></i>
+            </div>
           <h1>BotaniCare</h1>
           <p className="tagline" style={{ color: "#b2d8b2" }}>
             Discover plant-based pharmaceutical solutions that care for your body 
@@ -38,7 +37,7 @@ function Register() {
           <form onSubmit={handleSubmit} className="auth-form">
             <div className="input-group">
               <label htmlFor="name">Username</label>
-              <div className="input-wrapper">
+                <div className="input-wrapper">
                 <input
                   type="text"
                   id="name"
@@ -47,13 +46,15 @@ function Register() {
                   placeholder="Enter your username"
                   required
                 />
-                <FaUser className="input-icon" />
-              </div>
+                <span className="input-icon">
+                  <i className="fa-solid fa-user"></i>
+                </span>
+                </div>
             </div>
 
             <div className="input-group">
               <label htmlFor="email">Email</label>
-              <div className="input-wrapper">
+                <div className="input-wrapper">
                 <input
                   type="email"
                   id="email"
@@ -62,13 +63,15 @@ function Register() {
                   placeholder="Enter your email"
                   required
                 />
-                <FaEnvelope className="input-icon" />
-              </div>
+                <span className="input-icon">
+                  <i className="fa-solid fa-envelope"></i>
+                </span>
+                </div>
             </div>
 
             <div className="input-group">
               <label htmlFor="password">Password</label>
-              <div className="input-wrapper">
+                <div className="input-wrapper">
                 <input
                   type="password"
                   id="password"
@@ -77,13 +80,15 @@ function Register() {
                   placeholder="Create password"
                   required
                 />
-                <FaLock className="input-icon" />
-              </div>
+                <span className="input-icon">
+                  <i className="fa-solid fa-lock"></i>
+                </span>
+                </div>
             </div>
 
             <div className="input-group">
               <label htmlFor="confirmPassword">Confirm Password</label>
-              <div className="input-wrapper">
+                <div className="input-wrapper">
                 <input
                   type="password"
                   id="confirmPassword"
@@ -92,8 +97,10 @@ function Register() {
                   placeholder="Confirm your password"
                   required
                 />
-                <FaLock className="input-icon" />
-              </div>
+                <span className="input-icon">
+                  <i className="fa-solid fa-lock"></i>
+                </span>
+                </div>
             </div>
 
             <div className="button-container">

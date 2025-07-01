@@ -4,7 +4,7 @@ import { getMedicineById } from "../services/MedicineService";
 import { Medicine } from "../services/MedicineService";
 import { useCart } from "../contexts/CartContext";
 import "./MedicineDetails.css";
-import { FaArrowLeft, FaCartPlus, FaPlus, FaMinus } from "react-icons/fa6";
+import { FaArrowLeft, FaCartPlus} from "react-icons/fa6";
 
 const MedicineDetails: React.FC = () => {
   const { id } = useParams<{ id: string }>();
@@ -15,6 +15,9 @@ const MedicineDetails: React.FC = () => {
   const [quantity, setQuantity] = useState(1);
   const [showSuccess, setShowSuccess] = useState(false);
   const { addToCart } = useCart();
+
+  const ArrowIcon = FaArrowLeft as unknown as React.FC;
+  const CartIcon = FaCartPlus as unknown as React.FC;
 
   React.useEffect(() => {
     const fetchMedicine = async () => {
@@ -109,7 +112,7 @@ const MedicineDetails: React.FC = () => {
         onClick={handleGoBack}
         className="back-button2"
       >
-        <FaArrowLeft /> Back to shopping
+        <ArrowIcon /> Back to shopping
       </button>
       
       <div className="medicine-header2">
@@ -144,7 +147,7 @@ const MedicineDetails: React.FC = () => {
               className="add-to-cart-btn2"
               onClick={handleAddToCart}
             >
-              <FaCartPlus /> Add to Cart
+              <CartIcon /> Add to Cart
             </button>
 
             {showSuccess && (
