@@ -48,30 +48,27 @@ const Home: React.FC = () => {
             <div className="feature-icon">
               <i className="fas fa-book-medical"></i>
             </div>
-            <h4>Medicinal Plant Library</h4>
+            <h4>Plant-Based Medicine</h4>
             <p>
-              Access detailed information on medicinal plants, including
-              therapeutic uses, dosages, and precautions.
+              Explore medicinal plants where every product is ethically sourced and rigorously tested for purity.
             </p>
           </div>
           <div className="feature-card">
             <div className="feature-icon">
-              <i className="fas fa-user-md"></i>
+              <i className="fas fa-microscope"></i>
             </div>
-            <h4>Expert Consultations</h4>
+            <h4>Expert-Tested Remedies</h4>
             <p>
-              Speak with certified herbalists and naturopathic doctors for
-              personalized plant-based treatment plans.
+              Our remedies are developed in collaboration with herbalists and tested for optimal safety and efficacy.
             </p>
           </div>
           <div className="feature-card">
             <div className="feature-icon">
               <i className="fas fa-heartbeat"></i>
             </div>
-            <h4>Health Monitoring</h4>
+            <h4>Holistic Health Tracking</h4>
             <p>
-              Track your health progress and see how plant remedies support
-              your wellness journey over time.
+              Monitor your wellness journey with plant-based therapies designed to support long-term vitality.
             </p>
           </div>
         </div>
