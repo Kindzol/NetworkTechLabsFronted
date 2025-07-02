@@ -1,6 +1,9 @@
 import React, { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import "./Profile.css";
+import { getAuthToken, logout } from "../services/authService";
+
+const API_BASE_URL = "http://localhost:3000/api";
 
 interface UserData {
     firstName: string;
@@ -36,15 +39,31 @@ const Profile: React.FC = () => {
         additionalNotes: ""
     });
 
-    const loggedInUserId = "123";
-    const STORAGE_KEY = `userProfileData_${loggedInUserId}`;
+    const authToken = getAuthToken();
+    const userId = authToken ? extractUserIdFromToken(authToken) : null;
+    const STORAGE_KEY = userId ? `userProfileData_${userId}` : '';
+
+    function extractUserIdFromToken(token: string): string | null {
+        try {
+            const payload = JSON.parse(atob(token.split('.')[1]));
+            return payload.userId || payload.sub || null;
+        } catch (e) {
+            console.error("Error parsing token:", e);
+            return null;
+        }
+    }
 
     useEffect(() => {
+        if (!authToken) {
+            navigate('/login');
+            return;
+        }
+
         const savedData = localStorage.getItem(STORAGE_KEY);
         if (savedData) {
             setUserData(JSON.parse(savedData));
         }
-    }, [STORAGE_KEY]);
+    }, [authToken, navigate, STORAGE_KEY]);
 
     const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) => {
         const { name, value } = e.target;
@@ -56,9 +75,20 @@ const Profile: React.FC = () => {
 
     const handleSubmit = (e: React.FormEvent) => {
         e.preventDefault();
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(userData));
+        if (STORAGE_KEY) {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(userData));
+        }
         navigate(-1);
     };
+
+    const handleLogout = () => {
+        logout();
+        navigate('/login');
+    };
+
+    if (!authToken) {
+        return <div>Redirecting to login...</div>;
+    }
 
     return (
         <div className="profile-page">
